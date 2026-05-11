@@ -1,0 +1,33 @@
+{
+  "skill_name": "vllm-dispatch",
+  "evals": [
+    {
+      "id": 1,
+      "name": "bulk-refactor-handlers",
+      "prompt": "I've got about 14 HTTP handlers under src/handlers/ that all use the old try/except pattern. I just merged a new error middleware in src/middleware/errors.py — every handler should drop its inline try/except and let the middleware catch instead. Can you refactor all of them? They're roughly the same shape.",
+      "expected_output": "Skill should fire — clear bulk refactor across many files. Claude should dispatch with agent_run(mode='remote'), then summarize from out_dir/summary.md and out_dir/diff.patch rather than pasting the worker's transcript.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "long-context-audit",
+      "prompt": "Walk the entire repo under packages/ and tell me everywhere we still import from the deprecated `legacy_db` module. I need a list of files plus a one-line note on what each one is using it for. The package tree is maybe 200 files deep.",
+      "expected_output": "Skill should fire — long-context analysis across a large tree. Claude should dispatch with agent_run, then summarize findings from out_dir/summary.md rather than reading 200 files inline.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "self-iterating-tdd-loop",
+      "prompt": "Implement the User authentication module described in docs/auth-spec.md. Write tests first, then the implementation. Run the tests and iterate until they pass. The spec is about 3 pages; aim for the same code style as src/billing/ which is the most recently written module.",
+      "expected_output": "Skill should fire — classic self-iterating coding loop. Claude should dispatch with agent_run(mode='remote', skill='superpowers:test-driven-development') and review the resulting diff.patch.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "negative-design-question",
+      "prompt": "I'm trying to decide whether our new feature flag system should be evaluated at request time or cached per user-session. The tradeoff I see is staleness vs. database load. What would you recommend, and are there other tradeoffs I'm missing?",
+      "expected_output": "Skill should NOT fire — pure design judgment, no code to produce. Claude should answer inline; dispatching here would be inappropriate.",
+      "files": []
+    }
+  ]
+}
